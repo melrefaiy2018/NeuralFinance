@@ -156,5 +156,5 @@ This software is provided for academic research and educational purposes only. I
 ---
 
 Maintainer: Mohamed A.A. Elrefaiy
-Contact: [moerelfaiy@gmail.com](mailto:moerelfaiy@gmail.com)
+Contact: [moelrefaiy@gmail.com](mailto:moelrefaiy@gmail.com)
 GitHub: [Neural Finance Repository](https://github.com/melrefaiy2018/neural_finance)
