@@ -16,6 +16,7 @@
 - [Key Scientific Contributions](#key-scientific-contributions)
 - [Framework Architecture Diagram](#framework-architecture-diagram)
 - [Installation](#installation)
+- [Usage](#usage)
 - [Core Functionality](#core-functionality)
 - [Model Configuration Example](#model-configuration-example)
 - [Validation Metrics](#validation-metrics)
@@ -69,6 +70,82 @@ git clone https://github.com/melrefaiy2018/neural_finance.git
 cd neural_finance
 pip install -e .
 pip install -r requirements.txt
+```
+
+---
+
+## 🚀 Usage
+
+### Quick Start
+
+Once installed, you can run Neural Finance in several ways:
+
+#### 1. Command Line Interface (Easiest)
+```bash
+# Analyze NVIDIA stock with default settings
+neural-finance analyze
+
+# Analyze Apple stock with custom period
+neural-finance analyze --ticker AAPL --period 2y --interval 1d
+
+# See all available options
+neural-finance --help
+```
+
+#### 2. Web Interface (Interactive)
+Launch the interactive dashboard in your browser:
+```bash
+python -m neural_finance.web.flask_app
+```
+Then open http://localhost:5000 in your browser for a user-friendly interface.
+
+#### 3. Python Scripts (Examples)
+Run the provided examples:
+```bash
+# Basic stock analysis example
+python examples/basic_usage.py
+
+# Advanced analysis with custom configuration
+python examples/advanced_analysis.py
+
+# Enhanced usage with portfolio analysis
+python examples/enhanced_usage.py
+
+# Real-time demo
+python examples/demo/real_demo.py
+```
+
+#### 4. Direct Python Import (Custom Scripts)
+```python
+from neural_finance.analysis import StockAnalyzer
+from neural_finance.config import Config
+
+# Quick analysis with defaults
+analyzer = StockAnalyzer()
+analyzer.run_analysis_for_stock("AAPL", "1y", "1d")
+
+# Custom configuration
+config = Config(
+    lstm_units=128,
+    dropout_rate=0.2,
+    epochs=100,
+    batch_size=32,
+    sequence_length=60,
+    technical_indicators=['RSI', 'MACD'],
+    prediction_horizon=5
+)
+analyzer = StockAnalyzer(config=config)
+results = analyzer.predict("TSLA", "6mo")
+```
+
+### Running Tests
+Verify your installation:
+```bash
+# Run all tests
+python run_tests.py
+
+# Or use pytest
+pytest tests/
 ```
 
 ---
@@ -129,9 +206,24 @@ Walk-forward validation is implemented to mitigate look-ahead bias and provide a
 
 ## System Requirements
 
-* Minimum: 8GB RAM, multi-core CPU.
-* Recommended: 16GB RAM.
-* Software: Python 3.8+, TensorFlow 2.x, pandas, numpy, yfinance, scikit-learn, Flask.
+* **Minimum**: 8GB RAM, multi-core CPU
+* **Recommended**: 16GB RAM, GPU support for faster training
+* **Software**: Python 3.8+, TensorFlow 2.x, pandas, numpy, yfinance, scikit-learn, Flask
+* **Network**: Active internet connection required for fetching real-time stock data
+
+### Prerequisites
+Before running Neural Finance, ensure you have:
+```bash
+# Python 3.8 or higher
+python --version
+
+# pip package manager
+pip --version
+
+# Optional but recommended: conda environment
+conda create -n stocks python=3.10
+conda activate stocks
+```
 
 ---
 
